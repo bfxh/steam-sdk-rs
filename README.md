@@ -151,8 +151,8 @@ cargo audit
 
 ## License
 
-MIT (see [LICENSE](./LICENSE) and [NOTICE.md](./NOTICE.md)), except for the files in
-`steamworks-sys/lib/steam/`, which stay under Valve's Steamworks SDK terms.
+Dual-licensed under [MIT](./LICENSE) or [Apache-2.0](./LICENSE-APACHE), except for the files in
+`steamworks-sys/lib/steam/`, which stay under Valve's Steamworks SDK terms. Attribution terms in [NOTICE.md](./NOTICE.md) apply.
 
 ## Troubleshooting
 
