@@ -151,8 +151,8 @@ cargo audit
 
 ## License
 
-Dual-licensed under [Apache](./LICENSE-APACHE) and [MIT](./LICENSE-MIT), except for the files in
-`steamworks-sys/lib/steam/`.
+MIT (see [LICENSE](./LICENSE) and [NOTICE.md](./NOTICE.md)), except for the files in
+`steamworks-sys/lib/steam/`, which stay under Valve's Steamworks SDK terms.
 
 ## Troubleshooting
 
