@@ -9,7 +9,7 @@ documentation = "https://docs.rs/steamworks"
 keywords = ["steam", "gamedev"]
 categories = ["games"]
 edition = "2021"
-rust-version = "1.80.0"
+rust-version = "1.101.0"
 # 发布物只带库本体：缺陷取证文档与 CI 配置不进 .crate。
 exclude = [
   # 文档与工作流不是 crate 内容。

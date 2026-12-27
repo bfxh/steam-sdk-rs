@@ -63,13 +63,13 @@ steamworks = { git = "https://github.com/bfxh/steam-sdk-rs" }
 
 | Crate  | SDK   | MSRV   |
 | ------ | ----- | ------ |
-| git    | 1.64  | 1.80.0 |
-| 0.13.0 | 1.64  | 1.80.0 |
-| 0.12.0 | 1.62  | 1.80.0 |
+| git    | 1.64  | 1.101.0 |
+| 0.13.0 | 1.64  | 1.101.0 |
+| 0.12.0 | 1.62  | 1.101.0 |
 
-The MSRV holds for the default feature set. The optional `image` feature pulls transitive
-dependencies that need a newer cargo than 1.80.0 ships, so CI checks `--all-features` on stable
-only.
+The MSRV holds for the default feature set. CI pins `1.101.0` (current stable) beside
+`stable`; `--all-features` — including the optional `image` feature — is checked on the
+stable leg only.
 
 ```rust,no_run
 use steamworks::{Client, FriendFlags, PersonaStateChange};

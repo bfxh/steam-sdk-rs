@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # MSRV is declared in more than one place: Cargo.toml, steamworks-sys/Cargo.toml and the
-# CI matrix. If they disagree, the job labelled "1.80.0" is testing something other than
+# CI matrix. If they disagree, the job labelled "1.101.0" is testing something other than
 # the version the crates promise, and a dependency that needs more will pass CI and break
 # for users. Every declaration must equal the value CI actually pins.
 set -uo pipefail

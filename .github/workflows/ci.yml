@@ -24,9 +24,9 @@ jobs:
   # 质量门禁：fmt / clippy / check / doc / test
   # 成功即绿。clippy 关闭 -D warnings，等 CI 实测确认没有新增真实问题再收紧。
   #
-  # `image` 特征的传递依赖（moxcms / pxfm）要求比 1.80.0 更新的 cargo，
-  # 连 manifest 都解析不了，所以 MSRV 作业只校验默认特征集；
-  # --all-features 由 stable 作业覆盖。
+  # MSRV 作业只校验默认特征集（--all-features 由 stable 作业覆盖）；
+  # 自 2026-12-27 起 MSRV 钉 1.101.0（当前 stable），两臂工具链相同，
+  # 保留 MSRV 臂只为守住 Cargo.toml 声明的下限。
   #
   # 所有构建步骤都带 --locked：Cargo.lock 已入库，任何依赖版本漂移
   # （包括悄悄换一个不兼容 MSRV 的小版本）都会在这里判红，而不是
@@ -36,7 +36,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest, macos-latest]
-        toolchain: [stable, "1.80.0"]
+        toolchain: [stable, "1.101.0"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     env:
@@ -117,10 +117,10 @@ jobs:
         run: cargo test --locked --doc $FEATURES
 
       # MSRV 只能有一处权威声明：Cargo.toml、steamworks-sys/Cargo.toml 与本作业跑的
-      # 版本必须一致，否则叫 "1.80.0" 的作业在测别的东西，用户按声明装依赖时才会发现。
+      # 版本必须一致，否则叫 "1.101.0" 的作业在测别的东西，用户按声明装依赖时才会发现。
       - name: MSRV has a single source
-        if: matrix.toolchain == '1.80.0'
-        run: bash scripts/ci/msrv_single_source.sh "1.80.0"
+        if: matrix.toolchain == '1.101.0'
+        run: bash scripts/ci/msrv_single_source.sh "1.101.0"
 
       # 两个"上帝模块"尺：单文件行数与单类型公开方法数。
       # 基线就是实测当下值（2026-10-14 复算），**双向**判红：
@@ -256,7 +256,7 @@ jobs:
       # 2026-10-15 第一次跑就抓到 6 处，其中 `free_rust_message_buffer` 用
       # `Box::from_raw(*mut c_void)` 重建 `Box<[u8]>`：实测尺（E:/tmp/alloc_probe.rs）量出
       # alloc size=4096 / dealloc size=1 同一指针，即按错误布局释放。
-      # 只在 stable 臂跑：MSRV 臂的 clippy 是 1.80 的旧 lint 集，两类会少判几条。
+      # 只在 stable 臂跑：两臂工具链自 1.101.0 起相同，不必重复跑同一套 clippy 门。
       # 门禁还自带三道地板：cargo 没跑起来 / 没编出两个 crate 的 artifact / JSON 解析不动，
       # 都算"没判定"（退出码 2）而不是绿；源码里每一处 `#[allow(clippy::…)]` 也进了台账，
       # 多一条即红——否则"这条门一条都没报"可能只是因为它被人静音了。
