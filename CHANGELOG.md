@@ -1765,6 +1765,25 @@ Ledgers for this commit: `Input` 44 -> 45 inherent methods (key count stays 80),
 
 ### Added — CI and release automation
 
+- **Workflow syntax is now checked by `actionlint`.** `workflow_inputs.py` deliberately does not
+  run actionlint (no third-party binary mid-run), but it only covers the three failure classes this
+  repo has already hit. Structural mistakes — a misspelled action, a malformed `on:` block, a broken
+  matrix or `if:` expression — used to surface only on the first push that triggered the broken
+  workflow. The `workflows` self-check job now fetches the pinned official release binary
+  (v1.7.12, from GitHub's own release page, no third-party install script) and lints
+  `.github/workflows/`; a failed fetch or a red lint fails the job. `.github/actionlint.yaml`
+  registers `ubuntu-22.04-arm` so the known GitHub-hosted runner is not reported as unknown.
+- **Dependabot now tracks both ecosystems weekly** (`.github/dependabot.yml`). Two lines:
+  `github-actions` for third-party action major updates (`dtolnay/rust-toolchain@master` stays —
+  that is its upstream-recommended rolling usage), and `cargo` against the workspace root, which is
+  one directory for the whole graph including `steamworks-sys` and the examples. `cargo audit` only
+  sees *known* vulnerabilities; this line surfaces *new versions*. PRs are never auto-merged: a
+  dependency bump walks the same CI gates as a hand-written commit.
+- **`quality-extra` runs on a weekly schedule too.** The advisory database updates daily; without
+  any push, a new advisory was never re-checked. The workflow now also triggers every Monday
+  02:30 UTC, keeping `cancel-in-progress: false` semantics (on `schedule`, `github.ref` is the
+  default branch, so the concurrency group is well-defined).
+
 - **`type_surface.py` now sees methods a macro generates, which closes a blind spot it registered
   against itself** (`scripts/ci/type_surface.py`). The ruler counted `pub fn <identifier>` and a
   generated declaration is written `pub fn $name` -- a `$` is not `[A-Za-z_]` -- so `MatchmakingServers`

@@ -346,6 +346,17 @@ jobs:
       - name: referenced files, timeouts and permissions
         run: python3 scripts/ci/workflow_inputs.py
 
+      # workflow_inputs.py checks the repository-specific invariants; actionlint adds
+      # workflow YAML/expression syntax checking. Shellcheck is disabled because the
+      # repository already has known SC2086/SC2016 word-splitting info findings.
+      - name: actionlint (workflow syntax)
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/actionlint.tar.gz \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          tar -xzf /tmp/actionlint.tar.gz -C /tmp
+          /tmp/actionlint -color -shellcheck=
+
       - name: shell escape hatches may only shrink
         run: |
           set -uo pipefail
