@@ -47,7 +47,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # actions-rs/toolchain@v1 已弃用（上游仓库撤下后会在解析阶段失败），
       # 换成和 CI 主链一致的 dtolnay。
@@ -66,7 +66,7 @@ jobs:
         run: cargo build --features "rebuild-bindings"
         working-directory: steamworks-sys
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bindings-${{ matrix.os }}
           path: steamworks-sys/src/${{ matrix.target_file }}
@@ -80,7 +80,7 @@ jobs:
     outputs:
       changed: ${{ steps.drift.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -90,7 +90,7 @@ jobs:
           sudo apt-get install --no-install-recommends libclang-dev clang libasound2-dev libudev-dev
 
       - name: Collect regenerated bindings
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: bindings-*
           path: steamworks-sys/src/
@@ -137,7 +137,7 @@ jobs:
       # `path: steamworks-sys/src/`，同名前缀会把这份诊断 diff 一起下载进源码目录。实测就是这么
       # 把 `steamworks-sys/src/bindings.diff` 提交进 41cf3fb 的 -- apply 的 `git add steamworks-sys/src`
       # 把落进源码树里的诊断附件一并暂存了。
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: steps.drift.outputs.changed == 'true'
         with:
           name: drift-diff
@@ -161,7 +161,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -171,7 +171,7 @@ jobs:
           sudo apt-get install --no-install-recommends libclang-dev clang libasound2-dev libudev-dev
 
       - name: Collect regenerated bindings
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: bindings-*
           path: steamworks-sys/src/
