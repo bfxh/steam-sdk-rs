@@ -90,7 +90,7 @@ jobs:
           sudo apt-get install --no-install-recommends libclang-dev clang libasound2-dev libudev-dev
 
       - name: Collect regenerated bindings
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: bindings-*
           path: steamworks-sys/src/
@@ -171,7 +171,7 @@ jobs:
           sudo apt-get install --no-install-recommends libclang-dev clang libasound2-dev libudev-dev
 
       - name: Collect regenerated bindings
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: bindings-*
           path: steamworks-sys/src/
