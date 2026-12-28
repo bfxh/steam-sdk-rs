@@ -56,7 +56,7 @@ image = { version = "0.25.1", optional = true, default-features = false }
 futures = { version = "0.3", optional = true, default-features = false, features = ["std"] }
 
 [dev-dependencies]
-serial_test = "3.2"
+serial_test = "4.0"
 # 仅示例使用：executor（block_on）不需要进入默认依赖图
 futures = { version = "0.3", features = ["executor"] }
 
