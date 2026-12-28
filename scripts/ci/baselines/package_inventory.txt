@@ -6,6 +6,7 @@
 # 2026-10-21 (fifth slice) +steamworks/src/remote_storage/workshop_enumerate.rs; nothing removed.
 # 2026-10-21 (sixth slice) +steamworks/src/remote_storage/published_details.rs; nothing removed.
 # 2026-11-08 +src/user_stats/current_players.rs (ISteamUserStats async face).
+# 2026-12-28 +steamworks/NOTICE.md, steamworks/TRADEMARK.md: root legal files now ship in the crate; nothing removed.
 steamworks/.cargo_vcs_info.json
 steamworks/.gitattributes
 steamworks/.gitignore
@@ -15,7 +16,9 @@ steamworks/Cargo.toml
 steamworks/Cargo.toml.orig
 steamworks/LICENSE-APACHE
 steamworks/LICENSE-MIT
+steamworks/NOTICE.md
 steamworks/README.md
+steamworks/TRADEMARK.md
 steamworks/examples/achievements/Readme.md
 steamworks/examples/http.rs
 steamworks/examples/inventory.rs
